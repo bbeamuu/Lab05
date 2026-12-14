@@ -1,4 +1,23 @@
-package PACKAGE_NAME;
+public class Boots implements BootsAcces {
 
-public class Boots {
+    private double speedBonus;
+
+    public Boots(double speedBonus) {
+        this.speedBonus = speedBonus;
+    }
+
+    @Override
+    public double getSpeedBonus() {
+        return speedBonus;
+    }
+
+    @Override
+    public void applySpeed() {
+        System.out.println("Speed bonus applied: " + speedBonus);
+    }
+
+    @Override
+    public void removeSpeed() {
+        System.out.println("Speed bonus removed: " + speedBonus);
+    }
 }

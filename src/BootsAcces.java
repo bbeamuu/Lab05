@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
+public interface BootsAcces {
 
-public class BootsAcces {
+    double getSpeedBonus();
+
+    void applySpeed();
+
+    void removeSpeed();
 }

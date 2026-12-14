@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
+public interface Warrior {
 
-public class Warrior {
+    void attack();
+
+    void skill ();
+
+    void blockDamage();
 }

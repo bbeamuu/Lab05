@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
+public interface Mage {
 
-public class Mage {
+    void castSpell();
+
+    void useMana(double mana);
+
+    void recoverMana(double mana);
 }

@@ -1,4 +1,3 @@
-
 public class RPGCharacter {
 
     private int level;
@@ -13,8 +12,10 @@ public class RPGCharacter {
 
     private Sword sword;
     private Shield shield;
+    private Ring ring;
+    private Boots boots;
 
-    // constructor
+    // Constructor
     public RPGCharacter(int level, double baseRunSpeed) {
         this.level = level;
         this.baseRunSpeed = baseRunSpeed;
@@ -26,25 +27,56 @@ public class RPGCharacter {
         this.currentMana = maxMana;
     }
 
+    //bug
     // เวลอัพ
     public void levelUp() {
         level++;
 
         maxHP = 100 + 10 * level;
+
+        if (ring != null) {
+            maxHP += ring.getHPBonus();
+        }
+
         maxMana = 50 + 2 * level;
 
         currentHP = maxHP;
         currentMana = maxMana;
     }
 
-    // ถือดาบ
+    // ใส่ดาบ
     public void equipSword(Sword sword) {
         this.sword = sword;
     }
 
-    // ถือโล่
+    // ใส่โล่
     public void equipShield(Shield shield) {
         this.shield = shield;
+    }
+
+    // ใส่แหวน
+    public void equipRing(Ring ring) {
+        if (this.ring != null) {
+            maxHP -= this.ring.getHPBonus();
+            currentHP = Math.min(currentHP, maxHP);
+        }
+
+        this.ring = ring;
+
+        if (ring != null) {
+            maxHP += ring.getHPBonus();
+            currentHP += ring.getHPBonus();
+            currentHP = Math.min(currentHP, maxHP);
+        }
+    }
+
+    // ใส่เกิบ
+    public void equipBoots(Boots boots) {
+        this.boots = boots;
+
+        if (boots != null) {
+            boots.applySpeed();
+        }
     }
 
     // คำนวณค.เร็วเคลื่อนที่
@@ -59,10 +91,14 @@ public class RPGCharacter {
             speed -= shield.getRunSpeedDecrease(baseRunSpeed);
         }
 
+        if (boots != null) {
+            speed += boots.getSpeedBonus();
+        }
+
         return Math.max(0, speed);
     }
 
-    // โจมตี
+    // ตี
     public void attack(RPGCharacter target) {
         double damage = 5;
 
@@ -70,16 +106,23 @@ public class RPGCharacter {
             damage = sword.getDamage();
         }
 
+        if (ring != null) {
+            damage += ring.getAttackBonus();
+        }
+
         System.out.println("Damage: " + damage);
 
         target.takeDamage(damage);
     }
 
-    // โดนตี
+    // โดนซัด
     public void takeDamage(double damage) {
-
         if (shield != null) {
             damage -= shield.getDefense();
+        }
+
+        if (ring != null) {
+            damage -= ring.getDefBonus();
         }
 
         damage = Math.max(0, damage);
@@ -91,25 +134,33 @@ public class RPGCharacter {
         System.out.println("Current HP: " + currentHP);
     }
 
-    // getค่าต่างๆ
+    // Get Level
     public int getLevel() {
         return level;
     }
 
+    // Get Max HP
     public double getMaxHP() {
         return maxHP;
     }
 
+    // Get Current HP
     public double getCurrentHP() {
         return currentHP;
     }
 
+    // Get Max Mana
     public double getMaxMana() {
         return maxMana;
     }
 
+    // Get Current Mana
     public double getCurrentMana() {
         return currentMana;
     }
 
+    // Set Current Mana
+    public void setCurrentMana(double mana) {
+        this.currentMana = Math.max(0, Math.min(mana, maxMana));
+    }
 }

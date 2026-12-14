@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
+public interface RingAcces {
 
-public class RingAcces {
+    double getHPBonus();
+
+    double getAttackBonus();
+
+    double getDefBonus();
 }
